@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>왕지인 | Strategic Finance & Analysis</title>
+<meta name="description" content="왕지인, CFA. NHN 전략기획에서 SI·FI 투자 검토와 매각 실무, AIA생명 테크기획에서 신규 법인 설립 검토를 해 온 전략·재무 기획자. CFA Charterholder (Private Markets Pathway).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="왕지인, CFA | Strategic Finance & Analysis">
+<meta property="og:description" content="M&A·투자 검토, 매각 실무, 재무 모델링 포트폴리오. CFA Charterholder (Private Markets Pathway). English: /en">
+<meta property="og:image" content="https://jeeinsportfolio.space/images/profile-og.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23051C2C'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%234C93FF' text-anchor='middle'%3EJW%3C/text%3E%3C/svg%3E">
+<title>왕지인, CFA | Strategic Finance & Analysis</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
@@ -150,12 +157,12 @@ nav a.active { color: #FFF; background: rgba(76,147,255,0.18); border-left-color
   font-size: 11.5px;
 }
 .cs-item { display: flex; align-items: center; gap: 4px; }
-.cs-co { color: var(--gray-400); font-weight: 600; }
-.cs-ro { color: var(--gray-200); font-weight: 400; }
-.cs-ro::before { content: '·'; margin-right: 4px; color: var(--gray-200); }
+.cs-co { color: var(--gray-600); font-weight: 600; }
+.cs-ro { color: var(--gray-400); font-weight: 400; }
+.cs-ro::before { content: '·'; margin-right: 4px; color: var(--gray-400); }
 .cs-sep { color: var(--gray-200); }
 .cs-cfa .cs-co { color: var(--accent); }
-.cs-cfa .cs-ro { color: var(--accent); opacity: 0.6; }
+.cs-cfa .cs-ro { color: var(--accent); opacity: 0.85; }
 
 /* ── SECTIONS ── */
 section {
@@ -350,8 +357,15 @@ section:last-child { border-bottom: none; }
 .lang-btn.active { background: var(--accent); color: #fff; }
 
 @media (max-width: 768px) {
-  .sidebar { display: none; }
+  .sidebar { position: relative; width: auto; height: auto; padding: 24px 20px 20px; display: grid; grid-template-columns: 68px 1fr; column-gap: 14px; align-items: center; }
+  .sidebar > * { grid-column: 1 / -1; }
+  .sidebar .avatar-wrap { grid-column: 1; grid-row: 2 / 4; margin-bottom: 0; }
+  .sidebar .sb-name, .sidebar .sb-role { grid-column: 2; }
+  .sidebar .sidebar-tag { margin-bottom: 14px; justify-self: start; }
+  .sidebar .sb-div, .sidebar .sb-label, .sidebar nav { display: none; }
+  .sidebar .sb-cfa { margin-top: 16px; }
   .main { margin-left: 0; }
+  .lang-toggle { top: 12px; right: 12px; }
   .hero, section { padding: 32px 20px; }
   .fit-grid, .think-grid { grid-template-columns: 1fr; }
   .proj-gallery { grid-template-columns: repeat(2,1fr); }
@@ -364,9 +378,9 @@ section:last-child { border-bottom: none; }
 <aside class="sidebar">
   <div class="sidebar-tag">Strategy · Investment</div>
   <div class="avatar-wrap">
-    <img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/profile.jpg" alt="왕지인" data-en-alt="Jeein Wang">
+    <img src="/images/profile-240.jpg" width="68" height="68" alt="왕지인" data-en-alt="Jee In Wang">
   </div>
-  <div class="sb-name" data-en="Jeein Wang, CFA">왕지인, CFA</div>
+  <div class="sb-name" data-en="Jee In Wang, CFA">왕지인, CFA</div>
   <div class="sb-role">Strategic Finance &amp; Analysis<br>Business Strategy · Investment Screening</div>
   <div class="sb-div"></div>
   <div class="sb-label">Navigation</div>
@@ -453,7 +467,7 @@ section:last-child { border-bottom: none; }
       <div class="fit-card">
         <div class="fit-card-tag">Business Strategy · LRP</div>
         <div class="fit-card-title" data-i18n="f4.t">실행까지 가는 전략 수립</div>
-        <div class="fit-card-body" data-i18n="f4.b">AIA에서 3~5개년 IT 중장기계획을 시스템·조직·운영효율·예산 네 축으로 짰습니다. 방향만 나열하는 대신 과제별 현황 진단, 이행방안, 월별 실적 추적까지 넣었습니다.</div>
+        <div class="fit-card-body" data-i18n="f4.b">AIA에서 3~5개년 IT 중장기계획을 조직·운영방식·비용 효율화·신기술 도입 네 축으로 단독 수립했습니다. 방향만 나열하는 대신 과제별 현황 진단, 이행방안, 월별 실적 추적까지 넣었습니다.</div>
       </div>
 
       <div class="fit-card">
@@ -523,7 +537,7 @@ section:last-child { border-bottom: none; }
         </tr>
         <tr>
           <td class="wri-l" data-en="Result">결과</td>
-          <td class="wri-r" data-i18n="p6.r">대상별 검토 의견을 정리해 경영진에 보고했습니다. 주류 유통 ERP 기업 건은 PAYCO B2B 대출 연계 구조를 직접 대출과 금융사 중개 두 시나리오로 비교해, 사업 수요 검토가 먼저 필요하다는 의견을 냈습니다. 검토 범위는 스크리닝과 의견 제시까지였습니다.</td>
+          <td class="wri-r" data-i18n="p6.r">약 30건을 검토해 8건으로 압축했고, 대상별 검토 의견을 정리해 경영진에 보고했습니다. 주류 유통 ERP 기업 건은 PAYCO B2B 대출 연계 구조를 직접 대출과 금융사 중개 두 시나리오로 비교해, 사업 수요 검토가 먼저 필요하다는 의견을 냈습니다. 검토 범위는 스크리닝과 의견 제시까지였습니다.</td>
         </tr>
       </table>
       <div class="proj-gallery">
@@ -614,7 +628,6 @@ section:last-child { border-bottom: none; }
         <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/mr-04-mobile-pg-perf.jpg" alt="휴대폰 결제 PG사 실적 추이 (DART)" data-en-alt="Mobile payment PG financials trend (DART)" loading="lazy" onclick="openLb(this)"><figcaption data-en="Mobile payment PG financials trend (DART)">휴대폰 결제 PG사 실적 추이 (DART)</figcaption></figure>
         <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/mr-02-mobile-pg-1.png" alt="휴대폰 소액결제 서비스 구조 1" data-en-alt="Mobile micropayment service structure 1" loading="lazy" onclick="openLb(this)"><figcaption data-en="Mobile micropayment service structure 1">휴대폰 소액결제 서비스 구조 1</figcaption></figure>
         <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/mr-02-mobile-pg-2.png" alt="휴대폰 소액결제 서비스 구조 2" data-en-alt="Mobile micropayment service structure 2" loading="lazy" onclick="openLb(this)"><figcaption data-en="Mobile micropayment service structure 2">휴대폰 소액결제 서비스 구조 2</figcaption></figure>
-        <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/mr-03-amex-offers.png" alt="AMEX 카드 혜택 구조 벤치마킹" data-en-alt="AMEX card benefit structure benchmark" loading="lazy" onclick="openLb(this)"><figcaption data-en="AMEX card benefit structure benchmark">AMEX 카드 혜택 구조 벤치마킹</figcaption></figure>
       </div>
     </div>
 
@@ -632,7 +645,7 @@ section:last-child { border-bottom: none; }
         </tr>
         <tr>
           <td class="wri-l" data-en="Approach">접근</td>
-          <td class="wri-r" data-i18n="p5.a">시스템·조직·운영효율·예산 네 축으로 다시 짜고 핵심과제를 뽑았습니다. 과제별 현황과 이행방안을 정리했고, 경쟁사 IT 예산·인력을 벤치마킹해 투자 효율성 논리를 붙였습니다. 월별 Budget vs. Actual 분산 분석도 계획 단계부터 넣었습니다.</td>
+          <td class="wri-r" data-i18n="p5.a">조직·운영방식·비용 효율화·신기술 도입 네 축으로 다시 짜고 핵심과제를 뽑았습니다. 과제별 현황과 이행방안을 정리했고, 경쟁사 IT 예산·인력을 벤치마킹해 투자 효율성 논리를 붙였습니다. 월별 Budget vs. Actual 분산 분석도 계획 단계부터 넣었습니다.</td>
         </tr>
         <tr>
           <td class="wri-l" data-en="Result">결과</td>
@@ -676,6 +689,7 @@ section:last-child { border-bottom: none; }
         <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/aia_p2p_01_institutions_blurred.png" alt="온투업 기관 구조" data-en-alt="Online lending (P2P): institutional structure" loading="lazy" onclick="openLb(this)"><figcaption data-en="Online lending (P2P): institutional structure">온투업 기관 구조</figcaption></figure>
         <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/aia_p2p_02_law_details_blurred.png" alt="온투법 세부 분석" data-en-alt="Online lending act: regulatory detail" loading="lazy" onclick="openLb(this)"><figcaption data-en="Online lending act: regulatory detail">온투법 세부 분석</figcaption></figure>
         <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/aia_p2p_03_market_status_blurred.png" alt="온투업·조각투자 시장 현황" data-en-alt="P2P &amp; fractional investment market status" loading="lazy" onclick="openLb(this)"><figcaption data-en="P2P &amp; fractional investment market status">온투업·조각투자 시장 현황</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/jeeinw/portfolio/toss_fpa/images/mr-03-amex-offers.png" alt="AMEX 카드 혜택 구조 벤치마킹" data-en-alt="AMEX card benefit structure benchmark" loading="lazy" onclick="openLb(this)"><figcaption data-en="AMEX card benefit structure benchmark">AMEX 카드 혜택 구조 벤치마킹</figcaption></figure>
       </div>
     </div>
 
@@ -757,7 +771,7 @@ section:last-child { border-bottom: none; }
         <div class="tl-period" data-en="2020.08 – 2021.12 (1 yr 4 mos)">2020.08 – 2021.12 (1년 4개월)</div>
         <div class="tl-co" data-en="Lotte Innovate">롯데이노베이트</div>
         <div class="tl-role" data-en="Senior Consultant, ERP Consulting Team (PI)">ERP컨설팅팀 PI담당 선임</div>
-        <div class="tl-desc" data-i18n="ca.lotte">롯데면세점 차세대 IT PI / 롯데제과 S&OP DT 마스터플랜 / 롯데마트·슈퍼 물류 통합, 현장 As-Is → To-Be → 임원 보고 3사이클</div>
+        <div class="tl-desc" data-i18n="ca.lotte">롯데면세점 차세대 물류 플랫폼 / 롯데제과 S&OP DT 마스터플랜 / 롯데마트·슈퍼 물류 통합, 현장 As-Is → To-Be → 임원 보고 3사이클</div>
       </div>
 
       <div class="tl-item">
@@ -765,7 +779,7 @@ section:last-child { border-bottom: none; }
         <div class="tl-period" data-en="Education">학력</div>
         <div class="tl-co" data-en="Sogang University">서강대학교</div>
         <div class="tl-role" data-en="B.A., Business Administration & American Culture (double major), 2020">경영학·미국문화학 복수전공 (2020 졸업)</div>
-        <div class="tl-desc" data-en="Exchange student, EM Business School (Strasbourg) 2016–2017 / 2 years of study in Canada">EM Business School, 스트라스부르 교환학생 2016–2017 / 캐나다 유학 2년</div>
+        <div class="tl-desc" data-en="Exchange student, EM Strasbourg Business School (France) 2016.08–2017.02 / 2 years of study in Canada">EM Strasbourg Business School(프랑스) 교환학생 2016.08–2017.02 / 캐나다 유학 2년</div>
       </div>
 
     </div>
@@ -864,7 +878,7 @@ const T = {
     'f1.t':'숫자가 왜 이렇게 나왔는가','f1.b':'두레이는 과대 비용을 찾아 원인을 진단하고, 개선안을 함께 세워 실행·점검까지 해 월 적자를 5억원에서 3억원으로 줄였습니다. 여행박사는 광고비 ROI 모니터링 체계를 도입해 월 광고비를 1억원에서 2천만원으로 줄였습니다.',
     'f2.t':'손익·B/S·CF를 엮은 시나리오','f2.b':'페이코 3개년·두레이 5개년 경영계획을 손익·재무상태·현금흐름 하나로 엮은 모델로 짰습니다. 가정이 불확실할수록 민감도부터 돌려봤습니다.',
     'f3.t':'매각 실무','f3.b':'여행 자회사(여행박사) 카브아웃 매각을 제안하고 티저를 작성해, 인수 후보인 온라인 여행 플랫폼 대표에게 직접 제안했습니다. AI 자회사 지분 매각을 위한 시장조사도 수행했습니다.',
-    'f4.t':'실행까지 가는 전략 수립','f4.b':'AIA에서 3~5개년 IT 중장기계획을 시스템·조직·운영효율·예산 네 축으로 짰습니다. 방향만 나열하는 대신 과제별 현황 진단, 이행방안, 월별 실적 추적까지 넣었습니다.',
+    'f4.t':'실행까지 가는 전략 수립','f4.b':'AIA에서 3~5개년 IT 중장기계획을 조직·운영방식·비용 효율화·신기술 도입 네 축으로 단독 수립했습니다. 방향만 나열하는 대신 과제별 현황 진단, 이행방안, 월별 실적 추적까지 넣었습니다.',
     'f5.t':'투자 검토와 밸류에이션','f5.b':'NHN에서 ESS·영화 제작사 등 SI·FI 투자매물 약 30건을 검토하고 밸류에이션 모델을 직접 만들었습니다. 사업 구조와 매출·비용 드라이버부터 뜯어 더 볼 가치가 있는지 먼저 판단했습니다.',
     'f6.t':'다자간 조율과 영어 실무','f6.b':'자회사 설립 검토에서 설립안 4개의 재무 수치를 비교표로 정리해 경영진 의사결정을 지원했습니다. 홍콩 그룹 본사에는 프로젝트 현황·리스크, 투입 비용 대비 효과, 사업부별 KPI 부진 원인을 영문으로 보고합니다 (OPIc AL).',
     'lab.work':'Selected Work','tit.work':'핵심 업무 경험',
@@ -886,12 +900,12 @@ const T = {
     'p4.r':'건당 수집 시간을 8시간에서 2시간으로 줄였습니다. 결제 시장 월별 모니터링의 기반이 됐습니다.',
     'p5.t':'IT 중장기 전략 수립 · 재무계획 연계',
     'p5.s':'3~5개년 IT 중장기 전략이 필요했는데, 기존 문서는 방향만 나열하는 데 그쳤습니다. 재무계획과 연결이 안 돼 예산 배분 근거가 약했습니다.',
-    'p5.a':'시스템·조직·운영효율·예산 네 축으로 다시 짜고 핵심과제를 뽑았습니다. 과제별 현황과 이행방안을 정리했고, 경쟁사 IT 예산·인력을 벤치마킹해 투자 효율성 논리를 붙였습니다. 월별 Budget vs. Actual 분산 분석도 계획 단계부터 넣었습니다.',
+    'p5.a':'조직·운영방식·비용 효율화·신기술 도입 네 축으로 다시 짜고 핵심과제를 뽑았습니다. 과제별 현황과 이행방안을 정리했고, 경쟁사 IT 예산·인력을 벤치마킹해 투자 효율성 논리를 붙였습니다. 월별 Budget vs. Actual 분산 분석도 계획 단계부터 넣었습니다.',
     'p5.r':'CTO·개발부문장 보고까지 마쳤습니다. CapEx/OpEx 배분 개선안이 실제 예산 운영에 반영됐습니다.',
     'p6.t':'M&A·신사업 투자 스크리닝 · 시너지 검토',
     'p6.s':'경영진이 신사업·인수 후보를 수시로 검토하라고 요청했습니다. B2B SaaS, 주류 유통 ERP, 엔터프라이즈 AI처럼 산업이 매번 달랐고, 짧은 시간 안에 볼 가치가 있는지부터 판단해야 했습니다.',
     'p6.a':'기업 개요·연혁·주주 구성에서 시작해 BM과 매출 드라이버, SWOT을 정리했습니다. NHN 사업(PAYCO·두레이)과 붙였을 때의 시너지를 시나리오로 그렸습니다.',
-    'p6.r':'대상별 검토 의견을 정리해 경영진에 보고했습니다. 주류 유통 ERP 기업 건은 PAYCO B2B 대출 연계 구조를 직접 대출과 금융사 중개 두 시나리오로 비교해, 사업 수요 검토가 먼저 필요하다는 의견을 냈습니다. 검토 범위는 스크리닝과 의견 제시까지였습니다.',
+    'p6.r':'약 30건을 검토해 8건으로 압축했고, 대상별 검토 의견을 정리해 경영진에 보고했습니다. 주류 유통 ERP 기업 건은 PAYCO B2B 대출 연계 구조를 직접 대출과 금융사 중개 두 시나리오로 비교해, 사업 수요 검토가 먼저 필요하다는 의견을 냈습니다. 검토 범위는 스크리닝과 의견 제시까지였습니다.',
     'p7.t':'산업 리서치 · 경쟁사 벤치마킹',
     'p7.s':'새 시장에 들어갈지, 새 기술을 도입할지 판단하려면 산업 구조와 경쟁 구도를 먼저 알아야 했습니다. 신규 금융업(온투업·조각투자)의 구조·규제·시장, 생명보험업계의 생성형 AI 도입 수준, AI 세일즈 트레이닝 솔루션 PoC 후보를 검토했습니다.',
     'p7.a':'산업은 기관 구조·규제·시장 규모 세 축으로 나눠 정리했습니다. 생보 11개사의 Gen AI 적용 수준은 영역별 매트릭스로 비교했고, PoC 후보 솔루션은 구축 방식·기능·비용 기준표에 나란히 놓고 비교했습니다.',
@@ -908,12 +922,12 @@ const T = {
     'lab.career':'Career','tit.career':'경력',
     'ca.aia':'자회사 설립안 4개 재무 비교·경영진 의사결정 지원 / IT 중장기계획 수립 (4 pillars) / 홍콩 그룹 본사 영문 보고 / Python 자동화 (Azure 비용·PPT 변환)',
     'ca.nhn':'SI·FI 투자매물 약 30건 검토·밸류에이션 모델 구축 / 매각 티저 작성·카브아웃 매각 제안 / 페이코·두레이 중장기 경영계획 / 두레이 월 적자 5억→3억원 / 페이코 마케팅 ROI 증분 공헌이익 분석 / DART 자동화 (건당 8시간→2시간)',
-    'ca.lotte':'롯데면세점 차세대 IT PI / 롯데제과 S&OP DT 마스터플랜 / 롯데마트·슈퍼 물류 통합, 현장 As-Is → To-Be → 임원 보고 3사이클',
+    'ca.lotte':'롯데면세점 차세대 물류 플랫폼 / 롯데제과 S&OP DT 마스터플랜 / 롯데마트·슈퍼 물류 통합, 현장 As-Is → To-Be → 임원 보고 3사이클',
     'lab.skills':'Skills','tit.skills':'역량 & 자격',
   },
   en: {
     'nav.fit':'Core Strengths','nav.work':'Selected Work','nav.think':'How I Think','nav.career':'Career','nav.skills':'Skills',
-    'hero.eye':'Business Strategy × Investment Analysis × Financial Modeling','hero.name':'Jeein Wang, CFA',
+    'hero.eye':'Business Strategy × Investment Analysis × Financial Modeling','hero.name':'Jee In Wang, CFA',
     'hero.sub':'6Y+ · NHN Strategic Planning → AIA Life Tech Planning · CFA Charterholder (Private Markets Pathway)',
     'hero.stmt':'Six years of strategy and financial analysis across payments, PG, SaaS and insurance. At NHN, reviewed about 30 strategic and financial investment opportunities and built the valuation models, drafted a sale teaser and pitched a carve-out sale of a subsidiary. Diagnosing and fixing excess costs at Dooray narrowed its monthly loss from KRW 500 million to KRW 300 million. At AIA, compared the financials of four set-up alternatives for a new entity for management, and report to the Group office in Hong Kong in English. The throughline: break a complex business into numbers that make the decision clear.',
     'cs.aia':'AIA Life','cs.aia.r':'Tech Planning · Subsidiary Setup · IT LRP',
@@ -921,9 +935,9 @@ const T = {
     'cs.lotte':'Lotte Innovate','cs.lotte.r':'PI Consulting',
     'lab.fit':'Core Strengths','tit.fit':'Six Strengths',
     'f1.t':'Finding the Actual Driver, Not Just the Number','f1.b':'At Dooray, identified and diagnosed excess costs, then co-developed, executed and monitored the fixes, narrowing the monthly loss from KRW 500 million to KRW 300 million. At the travel subsidiary, introduced advertising ROI monitoring and cut monthly ad spend from KRW 100 million to KRW 20 million.',
-    'f2.t':'Scenario Modeling — P&L · B/S · CF Linked','f2.b':'Built integrated models linking P&L, balance sheet, and cash flow for the Payco 3-year and Dooray 5-year plans. The shakier the assumption, the earlier the sensitivity run.',
+    'f2.t':'Scenario Modeling: P&L, B/S and CF Linked','f2.b':'Built integrated models linking P&L, balance sheet, and cash flow for the PAYCO 3-year and Dooray 5-year plans. The shakier the assumption, the earlier the sensitivity run.',
     'f3.t':'Sell-side Work','f3.b':'Drafted the teaser and pitched a carve-out sale of the travel agency subsidiary directly to the CEO of a leading online travel platform. Also researched the market for the sale of a stake in an AI subsidiary.',
-    'f4.t':'Strategy → Executable Plan','f4.b':'Rebuilt the AIA 3–5 year IT roadmap around four axes: systems, org, operating efficiency, budget. Not a wish list — current-state diagnostics, implementation steps, and monthly budget-vs-actual tracking baked in.',
+    'f4.t':'Strategy → Executable Plan','f4.b':'Wrote the AIA 3–5 year IT strategy end to end around four axes: organization, operating model, cost efficiency, and new technology. Not a wish list: current-state diagnostics, implementation steps, and monthly budget-vs-actual tracking are built in.',
     'f5.t':'Investment Review & Valuation','f5.b':'Reviewed about 30 strategic and financial investment opportunities at NHN, including energy storage and film production targets, and built the valuation models. Each started with the business model and its revenue and cost drivers, to decide quickly whether a target deserved a closer look.',
     'f6.t':'Multi-stakeholder Alignment & English','f6.b':'For a new-entity decision, laid out the financials of four set-up alternatives side by side for management. Report project status and risks, spend versus benefits and business-unit KPI shortfalls to the Group office in Hong Kong in English (OPIc AL).',
     'lab.work':'Selected Work','tit.work':'Key Work Experience',
@@ -932,25 +946,25 @@ const T = {
     'p1.a':'At Dooray, identified the excess cost items and diagnosed the causes, then co-developed the improvement plan, executed it and monitored the results. At Tourbaksa, introduced ROI monitoring of advertising spend.',
     'p1.r':'Dooray\'s monthly loss narrowed from KRW 500 million to KRW 300 million, and Tourbaksa\'s monthly ad spend fell from KRW 100 million to KRW 20 million.',
     'p2.t':'Long-range Business Planning · Financial Modeling',
-    'p2.s':'Payco 3-year and Dooray 5-year business plans needed to be rebuilt annually. Revenue structures and cost drivers differed per business; management kept asking "how far can we stretch in each scenario?"',
+    'p2.s':'PAYCO 3-year and Dooray 5-year business plans needed to be rebuilt annually. Revenue structures and cost drivers differed per business; management kept asking "how far can we stretch in each scenario?"',
     'p2.a':'Linked P&L, B/S, and cash flow in a single model with lever-based sensitivity analysis built in.',
-    'p2.r':'Covered the Payco and Dooray plans and the ApartmentERP JV feasibility with the same framework.',
+    'p2.r':'Covered the PAYCO and Dooray plans and the Apartment ERP JV feasibility with the same framework.',
     'p3.t':'New Entity Set-up Review · Financial Comparison of Alternatives',
     'p3.s':'A domestic IT subsidiary was being set up to reduce costs. Management had to choose one of four set-up alternatives, each with different tax and financial effects.',
     'p3.a':'Organized each alternative\'s financials into comparison tables and charts. Verified the external adviser\'s tax and financial simulations and revised the report; ran the dividend simulations myself under the insurer revenue-recognition framework and re-ran them whenever inputs changed.',
     'p3.r':'The comparison was used by management to choose among the four alternatives.',
     'p4.t':'Payment Market Financial Data Pipeline',
     'p4.s':'Analyzing the payment market required 10 years of financial data from 8 VAN/PG companies. Data had to be collected manually from DART each time.',
-    'p4.a':'Built a Python DART Open API crawler. Pipeline accepts company, period, and account items as parameters — auto-collects, cleans, and loads financial statements. Extended to Azure cost classification and PPT auto-generation at AIA.',
+    'p4.a':'Built a Python DART Open API crawler. Pipeline accepts company, period, and account items as parameters, then auto-collects, cleans, and loads financial statements. Extended to Azure cost classification and PPT auto-generation at AIA.',
     'p4.r':'Cut collection time from 8 hours to 2 hours per case. Became the foundation for monthly payment market monitoring.',
     'p5.t':'IT Long-range Strategy Development · Finance Plan Integration',
     'p5.s':'A 3–5 year IT strategy was needed, but the existing approach was a list of directional priorities. Budget allocation lacked a financial rationale because the plan wasn\'t linked to the financial model.',
-    'p5.a':'Restructured around 4 axes: systems, organization, operational efficiency, and budget. Designed current-state analysis and implementation plans per initiative. Peer benchmarking of competitor IT budgets and headcount to build investment efficiency arguments. Embedded monthly Budget vs. Actual variance analysis into the plan design from day one.',
+    'p5.a':'Restructured around four axes: organization, operating model, cost efficiency, and new technology. Designed current-state analysis and implementation plans per initiative. Peer benchmarking of competitor IT budgets and headcount to build investment efficiency arguments. Embedded monthly Budget vs. Actual variance analysis into the plan design from day one.',
     'p5.r':'Management reporting to CTO and Head of Engineering completed. CapEx/OpEx reallocation direction was reflected in actual budget operations.',
     'p6.t':'M&A and New-Business Investment Screening · Synergy Review',
     'p6.s':'Management regularly asked for quick reads on new-business and acquisition candidates. The industries changed every time: B2B SaaS, liquor-distribution ERP, enterprise AI. The first question was always whether a target was worth a closer look.',
     'p6.a':'Started from company profile, history, and cap table, then mapped the business model, revenue drivers, and SWOT. Built synergy scenarios against NHN businesses (PAYCO, Dooray).',
-    'p6.r':'Delivered a review opinion per target to management. For the liquor-distribution ERP target, compared two PAYCO B2B lending structures (direct lending vs. financial-institution brokerage) and advised validating business demand first. Scope covered screening and an opinion.',
+    'p6.r':'Narrowed about 30 candidates to 8 and delivered a review opinion per target to management. For the liquor-distribution ERP target, compared two PAYCO B2B lending structures (direct lending vs. financial-institution brokerage) and advised validating business demand first. Scope covered screening and an opinion.',
     'p7.t':'Industry Research · Competitor Benchmarking',
     'p7.s':'Deciding whether to enter a market or adopt a technology required understanding the industry structure and competitive landscape first. Reviewed new financial sectors (online P2P lending, fractional investment) on structure, regulation, and market; Gen AI adoption across life insurers; and AI sales-training PoC candidates.',
     'p7.a':'Broke each industry into three lenses: institutional structure, regulation, and market size. Compared Gen AI adoption across 11 life insurers in a domain-by-domain matrix, and laid PoC vendors side by side on build model, features, and cost.',
@@ -962,12 +976,12 @@ const T = {
     'lab.think':'How I Think','tit.think':'How I Approach Problems',
     'th1.t':'The Structure Beneath the Numbers','th1.b':'Explaining why P&L numbers changed requires going below the account line. Without redefining the driver, you end up delivering the same report indefinitely.',
     'th2.t':'Scenarios with Explicit Assumptions','th2.b':'When there\'s no right answer, making assumptions transparent is the most important discipline. Sensitivity analysis reveals which variables are actually decisive.',
-    'th3.t':'Automation as Means, Analysis as Purpose','th3.b':'Structuring repetitive work is about reclaiming time. That time goes to driver analysis and scenario design.',
+    'th3.t':'Automation as Means, Analysis as Purpose','th3.b':'Automating repetitive work is about reclaiming time. That time goes to driver analysis and scenario design.',
     'th.stmt':'When I encounter a problem, I start by decomposing the business structure. I find the drivers that explain the movement in numbers, then build scenarios around what happens when each lever is pulled. When presenting to leadership, I compress the complex model into a single decision logic.',
     'lab.career':'Career','tit.career':'Career',
     'ca.aia':'Financial comparison of four new-entity set-up alternatives for management / IT LRP (4 pillars) / English reporting to the Group office in Hong Kong / Python automation (Azure cost · PPT conversion)',
-    'ca.nhn':'Reviewed about 30 investment opportunities and built valuation models / Sale teaser and carve-out pitch / Payco & Dooray LRP / Dooray monthly loss KRW 500M→300M / Payco marketing ROI incremental contribution analysis / DART automation (8 hours→2 hours per case)',
-    'ca.lotte':'Lotte Duty Free next-gen IT PI / Lotte Confectionery S&OP DT masterplan / Lotte Mart & Super logistics integration — 3 cycles of As-Is → To-Be → executive presentation',
+    'ca.nhn':'Reviewed about 30 investment opportunities and built valuation models / Sale teaser and carve-out pitch / PAYCO & Dooray LRP / Dooray monthly loss KRW 500M→300M / PAYCO marketing ROI incremental contribution analysis / DART automation (8 hours→2 hours per case)',
+    'ca.lotte':'Lotte Duty Free next-gen logistics platform / Lotte Confectionery S&OP DT masterplan / Lotte Mart & Super logistics integration: 3 cycles of As-Is → To-Be → executive presentation',
     'lab.skills':'Skills','tit.skills':'Skills & Credentials',
   }
 };
@@ -991,7 +1005,7 @@ function applyLang(l) {
     el.alt = l === 'en' ? el.dataset.enAlt : el.dataset.koAlt;
   });
   document.documentElement.lang = l;
-  document.title = l === 'en' ? 'Jeein Wang | Strategic Finance & Analysis' : '왕지인 | Strategic Finance & Analysis';
+  document.title = l === 'en' ? 'Jee In Wang, CFA | Strategic Finance & Analysis' : '왕지인, CFA | Strategic Finance & Analysis';
 }
 function setLang(l) {
   applyLang(l);
