@@ -300,14 +300,20 @@ const CFA_PLAY = [
   { k: 'f3', when: '10/20', sc: 'fail', t: '지원은 계속 진행. 확인한 JD에서 CFA가 필수인지 우대인지 다시 확인' },
   { k: 'c1', when: '10/21~10/27', sc: 'all', t: '결과와 무관하게 지원 2건 실행' },
   { k: 'c2', when: '10/21~10/27', sc: 'all', t: '커피챗 1건 이상 실행' },
-  { k: 'c3', when: '10/21~10/27', sc: 'all', t: '발표 후 3일간은 퇴사·큰 방향 변경 같은 결정을 하지 않고 트래커 기준으로만 움직이기' }
+  { k: 'c3', when: '10/21~10/27', sc: 'all', t: '발표 후 3일간은 퇴사·큰 방향 변경 같은 결정을 하지 않고 트래커 기준으로만 움직이기' },
+  { k: 'ch1', when: '차터 수여 후', sc: 'charter', t: '이력서·리멤버·링크드인 이름 표기를 "왕지인, CFA" / "Jeein Wang, CFA"로 변경' },
+  { k: 'ch2', when: '차터 수여 후', sc: 'charter', t: '이력서·리멤버·링크드인 자격 문구를 아래 차터 표기로 교체' },
+  { k: 'ch3', when: '차터 수여 후', sc: 'charter', t: '포트폴리오 사이트 CFA 표기 갱신 (jeeinsportfolio.space 반영 완료)' },
+  { k: 'ch4', when: '차터 수여 후', sc: 'charter', t: '헤드헌터에 차터 수여 공유 (아래 메시지)' },
+  { k: 'ch5', when: '매년', sc: 'charter', t: '매년 연회비·Professional Conduct Statement 제출 (표기 유지 조건)' }
 ];
 const CFA_LINES = {
   wait: { ko: 'CFA Level 2 합격 (2025) / Level 3 응시 (2026.08, Private Markets Pathway)', en: 'Passed Level II of the CFA Program (2025); Level III candidate, Private Markets Pathway (results due Oct 2026)', msg: '' },
   pass: { ko: 'CFA Level 3 합격 (Private Markets Pathway, 2026)', en: 'Passed Level III of the CFA Program, Private Markets Pathway (2026)', msg: '안녕하세요. 왕지인입니다. CFA Level 3 결과가 나와 공유드립니다. Private Markets Pathway 합격했습니다. 대체투자 심사·투자기획·전략투자 계열 포지션을 다시 검토 부탁드립니다. 진행 중인 건 현황도 알려 주세요.' },
+  charter: { ko: 'CFA Charterholder (2026) · Level III 합격 2026.08, Private Markets Pathway', en: 'CFA Charterholder (2026) · Passed Level III Aug 2026, Private Markets Pathway', name: { ko: '왕지인, CFA', en: 'Jeein Wang, CFA' }, msg: '안녕하세요. 왕지인입니다. CFA 차터를 수여받아 공유드립니다 (Level III 2026.08 합격, Private Markets Pathway). 앞으로 이력서와 프로필에는 CFA Charterholder로 표기합니다. 대체투자 심사·투자기획·전략투자 계열 포지션 검토 부탁드리고, 진행 중인 건 현황도 알려 주세요.' },
   fail: { ko: 'CFA Level 2 합격 (2025) / Level 3 응시 (2026.08)', en: 'Passed Level II of the CFA Program (2025)', msg: '안녕하세요. 왕지인입니다. CFA Level 3는 이번 회차에 통과하지 못했고 차기 회차를 준비합니다. 지원 가능한 포지션 검토는 계속 부탁드립니다.' }
 };
-const seedCfa = () => ({ status: 'wait', checks: {}, sent: {}, retro: '', share: {}, headhunters: [] });
+const seedCfa = () => ({ status: 'charter', checks: {}, sent: {}, retro: '', share: {}, headhunters: [] });
 
 function seed() {
   const t = now();
@@ -343,7 +349,8 @@ function load() {
       for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
       for (const k of Object.keys(base.rules)) if (d.rules[k] === undefined) d.rules[k] = base.rules[k];
       for (const k of Object.keys(base.settings)) if (d.settings[k] === undefined) d.settings[k] = base.settings[k];
-      d.v = Math.max(d.v || 1, 4);
+      if ((d.v || 1) < 5 && d.cfa && (d.cfa.status === 'pass' || d.cfa.status === 'wait')) d.cfa.status = 'charter';
+      d.v = Math.max(d.v || 1, 5);
       return d;
     }
   } catch (e) { console.warn(e); }
@@ -674,7 +681,7 @@ function vDash() {
     <div class="row"><label class="btn pri">백업 JSON 불러오기<input type="file" accept=".json,application/json" id="importFirst" style="display:none"></label><button class="btn" data-act="go" data-v="settings">구글시트 연결</button></div>
   </div>` : '') + `
   <div class="kpis">
-    <div class="card kpi blue" style="cursor:pointer" data-act="go" data-v="cfa"><div class="l">CFA L3 결과 발표 · ${{ wait: '대기', pass: '합격', fail: '미합격' }[S.cfa.status]}</div><div class="v">${dd == null ? '-' : dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : '발표 완료'}</div><div class="s">${esc(S.settings.cfaResult)}</div></div>
+    <div class="card kpi blue" style="cursor:pointer" data-act="go" data-v="cfa"><div class="l">${S.cfa.status === 'charter' ? 'CFA' : 'CFA L3 결과 발표 · ' + ({ wait: '대기', pass: '합격', fail: '미합격' }[S.cfa.status] || '')}</div><div class="v">${S.cfa.status === 'charter' ? 'Charterholder' : dd == null ? '-' : dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : '발표 완료'}</div><div class="s">${S.cfa.status === 'charter' ? 'Level III 2026.08 · Private Markets' : esc(S.settings.cfaResult)}</div></div>
     <div class="card kpi red"><div class="l">진행 중 지원</div><div class="v">${active.length}</div><div class="s">전체 ${S.apps.length}곳 · 관심 ${S.apps.filter(a => a.stage === '관심').length}</div></div>
     <div class="card kpi yellow"><div class="l">연속 연습</div><div class="v">${streak()}일</div><div class="s">최근 7일 중 ${weekDays}일</div></div>
     <div class="card kpi"><div class="l">경험 카드</div><div class="v">${ver}/${S.experiences.length}</div><div class="s">수치 검증 완료 / 전체</div></div>
@@ -1222,13 +1229,13 @@ function vCfa() {
   const d = daysUntil(S.settings.cfaResult), ph = cfaPhase();
   const rd = new Date(S.settings.cfaResult + 'T00:00:00');
   const wd = isNaN(rd) ? '' : '일월화수목금토'[rd.getDay()];
-  const items = CFA_PLAY.filter(p => p.sc === 'pre' || p.sc === 'all' || st === 'wait' || p.sc === st);
+  const items = CFA_PLAY.filter(p => st === 'charter' ? p.sc === 'charter' : (p.sc === 'pre' || p.sc === 'all' || (st === 'wait' && p.sc !== 'charter') || p.sc === st));
   const doneN = items.filter(p => c.checks[p.k]).length;
-  const groups = [['pre', '사전 준비 · 10/17~10/19'], ['pass', '발표 당일 · 합격'], ['fail', '발표 당일 · 미합격'], ['all', '발표 후 1주 · 공통 · 10/21~10/27']];
+  const groups = [['charter', '차터 수여 후'], ['pre', '사전 준비 · 10/17~10/19'], ['pass', '발표 당일 · 합격'], ['fail', '발표 당일 · 미합격'], ['all', '발표 후 1주 · 공통 · 10/21~10/27']];
   const active = S.apps.filter(a => !['종료', '최종합격'].includes(a.stage));
   const sentN = c.headhunters.filter((h, i) => c.sent[i]).length;
   const pct = d == null ? 0 : Math.max(0, Math.min(100, (1 - d / 64) * 100)); // 2026-08-17 시험 ~ 결과 64일
-  return head('CFA 결과', 'Level 3 · Private Markets Pathway · 08_CFA_결과_플레이북 기준', `<div class="seg">${[['wait', '결과 대기'], ['pass', '합격'], ['fail', '미합격']].map(([k, l]) => `<button class="${st === k ? 'on' : ''}" data-act="cfaStatus" data-s="${k}">${l}</button>`).join('')}</div>`) + `
+  return head('CFA 결과', 'Level 3 · Private Markets Pathway · 08_CFA_결과_플레이북 기준', `<div class="seg">${[['wait', '결과 대기'], ['pass', '합격'], ['charter', '차터 수여'], ['fail', '미합격']].map(([k, l]) => `<button class="${st === k ? 'on' : ''}" data-act="cfaStatus" data-s="${k}">${l}</button>`).join('')}</div>`) + `
   <div class="g3" style="grid-template-columns:1.2fr 1fr 1fr">
     <div class="card pad" style="border-top:3px solid var(--blue)">
       <div class="sec-t">결과 발표</div>
@@ -1238,7 +1245,7 @@ function vCfa() {
     </div>
     <div class="card pad">
       <div class="sec-t">플레이북 진행</div>
-      <div class="kpi" style="padding:0"><div class="v">${doneN}/${items.length}</div><div class="s">${st === 'wait' ? '두 시나리오 모두 표시 중' : st === 'pass' ? '합격 시나리오' : '미합격 시나리오'}</div></div>
+      <div class="kpi" style="padding:0"><div class="v">${doneN}/${items.length}</div><div class="s">${st === 'wait' ? '두 시나리오 모두 표시 중' : st === 'charter' ? '차터 수여 기준' : st === 'pass' ? '합격 시나리오' : '미합격 시나리오'}</div></div>
       <div class="bar"><b style="width:${items.length ? doneN / items.length * 100 : 0}%"></b></div>
     </div>
     <div class="card pad" style="border-top:3px solid var(--yellow-bright)">
@@ -1249,14 +1256,15 @@ function vCfa() {
   </div>
   <div class="g2" style="margin-top:16px">
     <div class="card pad">
-      <div class="sec-t">지금 써야 할 CFA 표기 <span class="chip ${st === 'pass' ? 'green' : st === 'fail' ? 'red' : 'blue'}">${st === 'wait' ? '결과 대기' : st === 'pass' ? '합격' : '미합격'}</span></div>
+      <div class="sec-t">지금 써야 할 CFA 표기 <span class="chip ${st === 'pass' || st === 'charter' ? 'green' : st === 'fail' ? 'red' : 'blue'}">${st === 'wait' ? '결과 대기' : st === 'charter' ? '차터 수여' : st === 'pass' ? '합격' : '미합격'}</span></div>
       <label class="f">이력서 · 리멤버 (국문)</label>
       <div class="row"><div class="hl grow" style="padding:8px 12px">${esc(L.ko)}</div><button class="btn sm" data-act="copyTxt" data-t="${esc(L.ko)}">복사</button></div>
       <label class="f">링크드인 · 영문 이력서</label>
       <div class="row"><div class="hl grow" style="padding:8px 12px">${esc(L.en)}</div><button class="btn sm" data-act="copyTxt" data-t="${esc(L.en)}">복사</button></div>
+      ${L.name ? `<label class="f">이름 표기</label><div class="row"><div class="hl grow" style="padding:8px 12px">${esc(L.name.ko)} · ${esc(L.name.en)}</div><button class="btn sm" data-act="copyTxt" data-t="${esc(L.name.en)}">영문 복사</button></div>` : ''}
       ${st === 'wait' ? `<label class="f">합격 시 바꿀 문구</label><div class="hint">${esc(CFA_LINES.pass.ko)} · ${esc(CFA_LINES.pass.en)}</div><label class="f">미합격 시 유지할 문구</label><div class="hint">${esc(CFA_LINES.fail.ko)}</div>` : ''}
       <hr class="sep">
-      <div class="hint" style="line-height:1.7">'CFA charterholder'는 차터를 받은 뒤에만 쓸 수 있습니다. Level 3 합격 후에도 차터는 별도 신청이고, 관련 업무 경력·추천인·CFA Institute 회원 가입 요건이 붙습니다. 경력 시간 등 세부 요건은 CFA Institute 공식 페이지에서 최신 기준을 확인하세요.</div>
+      ${st === 'charter' ? `<div class="hint" style="line-height:1.7">차터 표기는 CFA Institute 회원 자격(연회비 납부, 매년 Professional Conduct Statement 제출)을 유지하는 동안만 쓸 수 있습니다. "CFA" 표기는 이름 뒤에 붙이거나 "CFA charterholder"로 쓰고, 명사로 단독 사용("a CFA")하지 않는 것이 CFA Institute 표기 기준입니다.</div>` : `<div class="hint" style="line-height:1.7">'CFA charterholder'는 차터를 받은 뒤에만 쓸 수 있습니다. Level 3 합격 후에도 차터는 별도 신청이고, 관련 업무 경력·추천인·CFA Institute 회원 가입 요건이 붙습니다. 경력 시간 등 세부 요건은 CFA Institute 공식 페이지에서 최신 기준을 확인하세요.</div>`}
     </div>
     <div class="card pad">
       <div class="sec-t">헤드헌터 공유 ${st === 'wait' ? '<span class="hint">결과 확정 후 활성화</span>' : ''}</div>
